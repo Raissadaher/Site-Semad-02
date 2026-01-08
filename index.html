@@ -1,0 +1,1843 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEMAD - Programa de Apoio à Gestão Municipal Ambiental</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* RESET E ESTILOS GERAIS */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* HEADER */
+        header {
+            background: linear-gradient(135deg, #2d5a27, #3a6c34);
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            font-size: 1.8rem;
+        }
+
+        .logo span {
+            color: #b8e994;
+        }
+
+        .logo-subtitle {
+            font-size: 0.9rem;
+            font-weight: normal;
+            margin-top: 5px;
+            opacity: 0.9;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 15px;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+
+        nav a:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        /* HERO SECTION */
+        .hero {
+            background: linear-gradient(rgba(45, 90, 39, 0.9), rgba(45, 90, 39, 0.8)), url('https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?ixlib=rb-4.0.3');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+        }
+
+        .search-box {
+            max-width: 600px;
+            margin: 0 auto;
+            display: flex;
+            gap: 10px;
+        }
+
+        .search-box input {
+            flex: 1;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        .search-box button {
+            background: #f0c040;
+            color: #333;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: background 0.3s;
+        }
+
+        .search-box button:hover {
+            background: #ffd700;
+        }
+
+        /* RESULTADOS DA BUSCA */
+        .search-results {
+            background: white;
+            border-radius: 8px;
+            margin-top: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            display: none;
+        }
+
+        .search-results.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .search-results-header {
+            background: #2d5a27;
+            color: white;
+            padding: 15px 20px;
+            border-radius: 8px 8px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .search-results-header h3 {
+            margin: 0;
+            font-size: 1.2rem;
+        }
+
+        .close-results {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            padding: 0;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: background 0.3s;
+        }
+
+        .close-results:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .results-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .result-item {
+            padding: 15px 20px;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .result-item:hover {
+            background: #f9f9f9;
+        }
+
+        .result-item:last-child {
+            border-bottom: none;
+        }
+
+        .result-item h4 {
+            color: #2d5a27;
+            margin-bottom: 5px;
+            font-size: 16px;
+        }
+
+        .result-item p {
+            color: #666;
+            font-size: 14px;
+            margin: 0;
+            line-height: 1.4;
+        }
+
+        .result-category {
+            display: inline-block;
+            background: #e9f5e9;
+            color: #2d5a27;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            margin-top: 8px;
+            font-weight: 500;
+        }
+
+        .no-results {
+            padding: 30px 20px;
+            text-align: center;
+            color: #666;
+        }
+
+        .no-results i {
+            font-size: 40px;
+            color: #ddd;
+            margin-bottom: 15px;
+        }
+
+        /* LISTA DE RECURSOS */
+        .main-content {
+            padding: 60px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            color: #2d5a27;
+            font-size: 2rem;
+            margin-bottom: 40px;
+        }
+
+        .lista-recursos {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .recurso-item {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 4px solid #2d5a27;
+        }
+
+        .recurso-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+
+        .recurso-item.qgis-item {
+            border-left-color: #589632;
+        }
+
+        .recurso-item.aulas-item {
+            border-left-color: #3498db;
+        }
+
+        .recurso-item.faq-item {
+            border-left-color: #9b59b6;
+        }
+
+        .recurso-conteudo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex: 1;
+        }
+
+        .recurso-icone {
+            width: 50px;
+            height: 50px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: white;
+        }
+
+        .recurso-item.qgis-item .recurso-icone {
+            background: linear-gradient(135deg, #589632, #6BB238);
+        }
+
+        .recurso-item.aulas-item .recurso-icone {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+        }
+
+        .recurso-item.faq-item .recurso-icone {
+            background: linear-gradient(135deg, #9b59b6, #8e44ad);
+        }
+
+        .recurso-texto {
+            flex: 1;
+        }
+
+        .recurso-texto h3 {
+            margin: 0 0 5px 0;
+            color: #2d5a27;
+            font-size: 18px;
+        }
+
+        .recurso-texto p {
+            margin: 0;
+            color: #666;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+
+        .btn-lista {
+            padding: 8px 20px;
+            background: #2d5a27;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.3s;
+            min-width: 80px;
+            text-align: center;
+        }
+
+        .btn-lista:hover {
+            background: #1e3c1e;
+        }
+
+        .recurso-item.qgis-item .btn-lista {
+            background: #589632;
+        }
+
+        .recurso-item.qgis-item .btn-lista:hover {
+            background: #3d6722;
+        }
+
+        .recurso-item.aulas-item .btn-lista {
+            background: #3498db;
+        }
+
+        .recurso-item.aulas-item .btn-lista:hover {
+            background: #2980b9;
+        }
+
+        .recurso-item.faq-item .btn-lista {
+            background: #9b59b6;
+        }
+
+        .recurso-item.faq-item .btn-lista:hover {
+            background: #8e44ad;
+        }
+
+        /* MODAIS */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            overflow-y: auto;
+        }
+
+        .modal-content {
+            background: white;
+            margin: 30px auto;
+            max-width: 900px;
+            border-radius: 8px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            animation: modalFadeIn 0.3s;
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .modal-header {
+            background: #2d5a27;
+            color: white;
+            padding: 20px;
+            border-radius: 8px 8px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h2 {
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 28px;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .modal-body {
+            padding: 30px;
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+
+        .modal-section {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .modal-section:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .modal-section h3 {
+            color: #2d5a27;
+            margin-bottom: 15px;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* ESTILOS ADICIONAIS DOS MODAIS ORIGINAIS */
+        .legal-reference {
+            background: #f8f9fa;
+            border-left: 4px solid #2d5a27;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .highlight-box {
+            background: #e9f5e9;
+            border: 1px solid #b8e994;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .highlight-box h4 {
+            color: #2d5a27;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .highlight-box ul {
+            margin: 15px 0 0 20px;
+        }
+
+        .highlight-box li {
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+
+        .step {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 8px;
+            border-left: 3px solid #2d5a27;
+        }
+
+        .step-number {
+            background: #2d5a27;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .step-content {
+            flex: 1;
+        }
+
+        .step-content h4 {
+            margin: 0 0 8px 0;
+            color: #2d5a27;
+        }
+
+        .step-content p {
+            margin: 0;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+        }
+
+        .contact-icon {
+            background: #2d5a27;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .contact-details {
+            flex: 1;
+        }
+
+        .contact-details h4 {
+            color: #2d5a27;
+            margin-bottom: 5px;
+        }
+
+        .contact-details p {
+            margin: 5px 0;
+            line-height: 1.5;
+        }
+
+        .contact-link {
+            color: #2d5a27;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .contact-link:hover {
+            text-decoration: underline;
+        }
+
+        .contact-hours {
+            color: #666;
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+
+        /* GALERIA DE VÍDEOS */
+        .video-gallery {
+            display: flex;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .video-list {
+            flex: 1;
+            max-width: 300px;
+            max-height: 400px;
+            overflow-y: auto;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 10px;
+            background: #f8f9fa;
+        }
+
+        .video-item {
+            padding: 12px 15px;
+            margin: 5px 0;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: white;
+            border: 1px solid transparent;
+        }
+
+        .video-item:hover {
+            background-color: #e9f5e9;
+            border-color: #2d5a27;
+        }
+
+        .video-item.active {
+            background-color: #2d5a27;
+            color: white;
+            border-color: #2d5a27;
+        }
+
+        .video-item i {
+            font-size: 16px;
+        }
+
+        .video-player {
+            flex: 2;
+            min-width: 0;
+        }
+
+        .video-title {
+            margin-top: 10px;
+            padding: 10px;
+            background-color: #f8f9fa;
+            border-radius: 5px;
+            text-align: center;
+            border-left: 3px solid #2d5a27;
+        }
+
+        .video-title h4 {
+            margin: 0;
+            color: #2d5a27;
+        }
+
+        /* ESTILOS PARA MATERIAIS */
+        .materiais-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .material-card {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            border: 1px solid #eaeaea;
+        }
+
+        .material-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+        }
+
+        .material-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: white;
+            margin-bottom: 15px;
+        }
+
+        .material-card h4 {
+            color: #2d5a27;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        .material-card p {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.4;
+            margin-bottom: 15px;
+        }
+
+        .material-links {
+            display: flex;
+            gap: 10px;
+        }
+
+        .material-links a {
+            padding: 8px 15px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.3s;
+        }
+
+        .btn-pdf {
+            background: #2d5a27;
+            color: white;
+        }
+
+        .btn-pdf:hover {
+            background: #1e3c1e;
+        }
+
+        .btn-download {
+            background: #f0c040;
+            color: #333;
+        }
+
+        .btn-download:hover {
+            background: #ffd700;
+        }
+
+        /* FAQ STYLES */
+        .faq-list {
+            margin-top: 20px;
+        }
+
+        .faq-item {
+            margin-bottom: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 15px;
+            background: #f8f9fa;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.3s;
+        }
+
+        .faq-question:hover {
+            background: #e9f5e9;
+        }
+
+        .faq-question h4 {
+            margin: 0;
+            color: #2d5a27;
+            font-size: 16px;
+        }
+
+        .faq-question span {
+            font-size: 20px;
+            transition: transform 0.3s;
+        }
+
+        .faq-answer {
+            padding: 0 15px;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .faq-answer.active {
+            padding: 15px;
+            max-height: 500px;
+        }
+
+        .faq-answer p {
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        .video-placeholder {
+            background: #f8f9fa;
+            border: 2px dashed #ddd;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            margin: 10px 0;
+            color: #666;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .video-placeholder:hover {
+            background: #e9f5e9;
+            border-color: #2d5a27;
+        }
+
+        .video-placeholder i {
+            font-size: 24px;
+            color: #2d5a27;
+            margin-right: 10px;
+        }
+
+        /* Scrollbar personalizada */
+        .video-list::-webkit-scrollbar,
+        .results-list::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .video-list::-webkit-scrollbar-track,
+        .results-list::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        .video-list::-webkit-scrollbar-thumb,
+        .results-list::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 10px;
+        }
+
+        .video-list::-webkit-scrollbar-thumb:hover,
+        .results-list::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #2d5a27;
+            color: white;
+            padding: 40px 0 20px;
+            margin-top: 40px;
+        }
+
+        .footer-content {
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .footer-logo span {
+            color: #b8e994;
+        }
+
+        .semad-info {
+            margin-bottom: 20px;
+            line-height: 1.6;
+            opacity: 0.9;
+        }
+
+        .semad-info a {
+            color: #b8e994;
+            text-decoration: none;
+        }
+
+        .semad-info a:hover {
+            text-decoration: underline;
+        }
+
+        .copyright {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+            margin-top: 20px;
+            opacity: 0.8;
+        }
+
+        /* RESPONSIVIDADE */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .search-box {
+                flex-direction: column;
+            }
+
+            .recurso-item {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 15px;
+            }
+
+            .recurso-conteudo {
+                flex-direction: column;
+                text-align: center;
+                gap: 10px;
+            }
+
+            .btn-lista {
+                width: 100%;
+                padding: 12px;
+            }
+
+            .video-gallery {
+                flex-direction: column;
+            }
+
+            .video-list {
+                max-width: 100%;
+                max-height: 200px;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .materiais-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-item {
+                flex-direction: column;
+                text-align: center;
+                align-items: center;
+            }
+
+            .modal-section h3 {
+                font-size: 18px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                padding: 50px 0;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .modal-body {
+                padding: 20px;
+            }
+
+            .modal-header {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+
+            .recurso-item {
+                padding: 15px;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .material-links {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Cabeçalho Principal -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-leaf"></i>
+                    Programa de Apoio à <span>Gestão Municipal Ambiental</span>
+                    <div class="logo-subtitle">SEMAD - Secretaria de Meio Ambiente e Desenvolvimento Sustentável</div>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#" class="abrir-modal" data-modal="modal-sobre"><i class="fas fa-info-circle"></i> Sobre o Programa</a></li>
+                        <li><a href="#" class="abrir-modal" data-modal="modal-materiais"><i class="fas fa-download"></i> Materiais</a></li>
+                        <li><a href="#" class="abrir-modal" data-modal="modal-contato"><i class="fas fa-envelope"></i> Contato</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Como podemos ajudar?</h1>
+                <p>Encontre respostas para suas perguntas sobre gestão ambiental municipal, SIGA Ambiental, QGIS e muito mais</p>
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Digite sua pergunta...">
+                    <button id="searchButton"><i class="fas fa-search"></i> Buscar</button>
+                </div>
+
+                <!-- Resultados da busca -->
+                <div id="searchResults" class="search-results">
+                    <div class="search-results-header">
+                        <h3>Resultados da Busca</h3>
+                        <button class="close-results">&times;</button>
+                    </div>
+                    <div class="results-list" id="resultsList">
+                        <!-- Resultados serão inseridos aqui via JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="main-content">
+        <div class="container">
+            <h2 class="section-title">Recursos de Apoio aos Municípios</h2>
+            <div class="lista-recursos">
+                <div class="recurso-item qgis-item">
+                    <div class="recurso-conteudo">
+                        <div class="recurso-icone">
+                            <i class="fas fa-layer-group"></i>
+                        </div>
+                        <div class="recurso-texto">
+                            <h3>Introdução ao QGIS</h3>
+                            <p>Conceitos básicos e primeiros passos no QGIS para gestão ambiental</p>
+                        </div>
+                    </div>
+                    <button class="btn-lista abrir-modal" data-modal="modal-qgis">Abrir</button>
+                </div>
+
+                <div class="recurso-item aulas-item">
+                    <div class="recurso-conteudo">
+                        <div class="recurso-icone">
+                            <i class="fas fa-video"></i>
+                        </div>
+                        <div class="recurso-texto">
+                            <h3>Capacitações</h3>
+                            <p>Vídeos e materiais para capacitação em gestão ambiental municipal</p>
+                        </div>
+                    </div>
+                    <button class="btn-lista abrir-modal" data-modal="modal-aulas">Ver</button>
+                </div>
+
+                <div class="recurso-item faq-item">
+                    <div class="recurso-conteudo">
+                        <div class="recurso-icone">
+                            <i class="fas fa-question-circle"></i>
+                        </div>
+                        <div class="recurso-texto">
+                            <h3>Dúvidas Frequentes</h3>
+                            <p>Respostas para as perguntas mais comuns dos municípios</p>
+                        </div>
+                    </div>
+                    <button class="btn-lista abrir-modal" data-modal="modal-faq">Ver FAQ</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal Sobre o Programa -->
+    <div id="modal-sobre" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-info-circle"></i> Sobre o Programa</h2>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-section">
+                    <h3><i class="fas fa-leaf"></i> O Programa de Apoio à Gestão Municipal Ambiental</h3>
+                    <p>O <strong>Programa de Apoio à Gestão Municipal Ambiental</strong> é uma iniciativa da <strong>SEMAD – Secretaria de Meio Ambiente e Desenvolvimento Sustentável</strong>. O Programa visa oferecer apoio e recursos aos municípios para aprimorar sua capacidade de gestão ambiental. O programa atua como um centro de recursos, ajudando gestores a encontrar respostas para questões sobre o SIGA Ambiental e o QGIS, entre outros temas.</p>
+                </div>
+
+                <div class="modal-section">
+                    <h3><i class="fas fa-gavel"></i> Contexto Legal: A Resolução CEMAm nº 259 e a Competência Municipal</h3>
+                    <p>A <strong>Resolução CEMAm nº 259, de 29 de maio de 2024</strong>, estabelece normas gerais de cooperação federativa e define as atividades de impacto local que são de competência dos municípios. Para exercer essa competência, os municípios devem atender a parâmetros e requisitos específicos, como a comprovação de equipe técnica capacitada e a posse de legislação municipal sobre licenciamento.</p>
+
+                    <div class="legal-reference">
+                        <strong>Referência Legal:</strong> Resolução CEMAm nº 259, de 29 de maio de 2024 - Estabelece normas gerais de cooperação federativa no âmbito do licenciamento ambiental.
+                    </div>
+                </div>
+
+                <div class="modal-section">
+                    <h3><i class="fas fa-database"></i> A Exigência de Integração de Dados (Art. 17, § 2º)</h3>
+                    <p>No contexto da modernização e uniformização dos processos, o <strong>Artigo 17 da Resolução 259</strong> prevê que o Estado deverá desenvolver um Sistema de Licenciamento Ambiental até 31 de dezembro de 2025, visando garantir a uniformização de padrões e informações.</p>
+
+                    <div class="highlight-box">
+                        <h4><i class="fas fa-exclamation-circle"></i> Obrigações do Parágrafo 2º do Artigo 17</h4>
+                        <p>O parágrafo 2º do Artigo 17 impõe uma obrigação crucial aos municípios credenciados e à SEMAD:</p>
+                        <ul>
+                            <li>A <strong>SEMAD disponibilizará acesso</strong> aos municípios credenciados ao Sistema de Informações Geográficas Ambientais do Estado de Goiás (SIGA-GO).</li>
+                            <li>Este acesso tem como finalidade permitir que os municípios <strong>publiquem os dados georreferenciados</strong> das licenças municipais que forem emitidas.</li>
+                            <li>Os municípios têm um <strong>prazo de 6 (seis) meses</strong> a partir da publicação da Resolução para se adequarem e disponibilizarem, no SIGA-GO, as poligonais das licenças emitidas.</li>
+                        </ul>
+                    </div>
+
+                    <p>Essa exigência de transparência e padronização dos dados geográficos sublinha a necessidade de os órgãos ambientais municipais possuírem competência técnica para trabalhar com geoprocessamento.</p>
+                </div>
+
+                <div class="modal-section">
+                    <h3><i class="fas fa-handshake"></i> Como o Programa Auxilia os Municípios</h3>
+                    <p>Diante dessas exigências legais, o <strong>Programa de Apoio à Gestão Municipal Ambiental</strong> oferece:</p>
+
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h4>Capacitação Técnica</h4>
+                            <p>Treinamentos e materiais para capacitação em geoprocessamento e uso do QGIS.</p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h4>Suporte ao SIGA Ambiental</h4>
+                            <p>Orientações e manuais para utilização do sistema de licenciamento ambiental.</p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h4>Padronização de Processos</h4>
+                            <p>Assistência na adequação aos requisitos da Resolução CEMAm nº 259/2024.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Contato -->
+    <div id="modal-contato" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-envelope"></i> Contato - SEMAD</h2>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Telefone</h4>
+                            <p><a href="tel:+(62) 9 99447392 | (62) 3201-5234" class="contact-link">(62) 9 99447392 | (62) 3201-5234</a></p>
+                            <p><a href="tel:+(62) 99102-4567 | (62) 3201-5233 " class="contact-link">(62) 99102-4567 | (62) 3201-5233</a></p>
+                            <p class="contact-hours">Horário de atendimento: Segunda a sexta, das 8h às 18h</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>E-mail</h4>
+                            <p><a href="mailto:descentralizacao.meioambiente@goias.gov.br" class="contact-link">descentralizacao.meioambiente@goias.gov.br</a></p>
+                            <p><a href="mailto:gegeo.meioambiente@goias.gov.br" class="contact-link">gegeo.meioambiente@goias.gov.br</a> (Suporte SIGA)</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Endereço</h4>
+                            <p>Secretaria de Estado de Meio Ambiente e Desenvolvimento Sustentável - SEMAD</p>
+                            <p>Av. José Leandro da Cruz, 1578 - Parque Amazonia</p>
+                            <p>Goiânia - GO, 74843-010</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Horário de Funcionamento</h4>
+                            <p>Segunda a sexta-feira: 8h às 18h</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Materiais -->
+    <div id="modal-materiais" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-download"></i> Materiais de Apoio</h2>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-section">
+                    <h3><i class="fas fa-file-pdf"></i> Manuais do SIGA e QGIS</h3>
+                    <p>Baixe os manuais para uso do SIGA Ambiental e integração com QGIS:</p>
+
+                    <div class="materiais-grid">
+                        <!-- Manual 1: Cadastro e Login no SIGA -->
+                        <div class="material-card">
+                            <div class="material-icon" style="background: #2d5a27;">
+                                <i class="fas fa-user-check"></i>
+                            </div>
+                            <h4>Manual de Cadastro e Login no SIGA</h4>
+                            <p>Guia completo para criação de conta e primeiro acesso ao SIGA Ambiental do Estado de Goiás.</p>
+                            <div class="material-links">
+                                <a href="assets/Manual de Cadastro e Login no SIGA.pdf" class="btn-pdf" target="_blank">
+                                    <i class="fas fa-external-link-alt"></i> Abrir PDF
+                                </a>
+                                <a href="assets/Manual de Cadastro e Login no SIGA.pdf" class="btn-download" download>
+                                    <i class="fas fa-download"></i> Baixar
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Manual 2: Conexão WFS -->
+                        <div class="material-card">
+                            <div class="material-icon" style="background: #3498db;">
+                                <i class="fas fa-plug"></i>
+                            </div>
+                            <h4>Manual de conexão WFS</h4>
+                            <p>Guia para configuração de conexões WFS do SIGA Ambiental no QGIS para trabalho com dados geoespaciais.</p>
+                            <div class="material-links">
+                                <a href="assets/Manual de conexão WFS.pdf" class="btn-pdf" target="_blank">
+                                    <i class="fas fa-external-link-alt"></i> Abrir PDF
+                                </a>
+                                <a href="assets/Manual de conexão WFS.pdf" class="btn-download" download>
+                                    <i class="fas fa-download"></i> Baixar
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Manual 3: Vetorização de feições -->
+                        <div class="material-card">
+                            <div class="material-icon" style="background: #8a2be2;">
+                                <i class="fas fa-draw-polygon"></i>
+                            </div>
+                            <h4>Manual de Vetorização de Feições</h4>
+                            <p>Guia completo para criação e edição de camadas vetoriais no ambiente QGIS.</p>
+                            <div class="material-links">
+                                <a href="assets/Manual de vetorização de feiçoes.pdf" class="btn-pdf" target="_blank">
+                                    <i class="fas fa-external-link-alt"></i> Abrir PDF
+                                </a>
+                                <a href="assets/Manual de vetorização de feiçoes.pdf" class="btn-download" download>
+                                    <i class="fas fa-download"></i> Baixar
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Manual 4: Configuração de estilos -->
+                        <div class="material-card">
+                            <div class="material-icon" style="background: #e74c3c;">
+                                <i class="fas fa-palette"></i>
+                            </div>
+                            <h4>Manual de Configuração de Estilos</h4>
+                            <p>Guia para atribuição de estilos as camadas vetoriais no ambiente QGIS.</p>
+                            <div class="material-links">
+                                <a href="assets/Manual de configuração de estilos.pdf" class="btn-pdf" target="_blank">
+                                    <i class="fas fa-external-link-alt"></i> Abrir PDF
+                                </a>
+                                <a href="assets/Manual de configuração de estilos.pdf" class="btn-download" download>
+                                    <i class="fas fa-download"></i> Baixar
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Manual 5: Instalação do QGIS -->
+                        <div class="material-card">
+                            <div class="material-icon" style="background: #3498db;">
+                                <i class="fas fa-download"></i>
+                            </div>
+                            <h4>Manual de instalação do QGIS</h4>
+                            <p>Guia para download do software QGIS.</p>
+                            <div class="material-links">
+                                <a href="assets/Manual de download do QGIS.pdf" class="btn-pdf" target="_blank">
+                                    <i class="fas fa-external-link-alt"></i> Abrir PDF
+                                </a>
+                                <a href="assets/Manual de download do QGIS.pdf" class="btn-download" download>
+                                    <i class="fas fa-download"></i> Baixar
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Manual 6: Conexão WMS -->
+                        <div class="material-card">
+                            <div class="material-icon" style="background: #9b59b6;">
+                                <i class="fas fa-satellite"></i>
+                            </div>
+                            <h4>Manual de configuração WMS</h4>
+                            <p>Guia para configuração de conexões WMS do SIGA Ambiental no QGIS para trabalho com dados geoespaciais.</p>
+                            <div class="material-links">
+                                <a href="assets/Manual de conexão WMS.pdf" class="btn-pdf" target="_blank">
+                                    <i class="fas fa-external-link-alt"></i> Abrir PDF
+                                </a>
+                                <a href="assets/Manual de conexão WMS.pdf" class="btn-download" download>
+                                    <i class="fas fa-download"></i> Baixar
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Manual 7: Upload de camadas no SIGA -->
+                        <div class="material-card">
+                            <div class="material-icon" style="background: #3498db;">
+                                <i class="fas fa-upload"></i>
+                            </div>
+                            <h4>Manual de Upload no SIGA</h4>
+                            <p>Guia para upload de camadas no SIGA.</p>
+                            <div class="material-links">
+                                <a href="assets/Manual de upload no SIGA.pdf" class="btn-pdf" target="_blank">
+                                    <i class="fas fa-external-link-alt"></i> Abrir PDF
+                                </a>
+                                <a href="assets/Manual de upload no SIGA.pdf" class="btn-download" download>
+                                    <i class="fas fa-download"></i> Baixar
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Introdução ao QGIS -->
+    <div id="modal-qgis" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-map"></i> QGIS para Gestão Ambiental Municipal</h2>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-section">
+                    <h3><i class="fas fa-info-circle"></i> O que é QGIS?</h3>
+                    <p>QGIS é um Sistema de Informação Geográfica (SIG) de código aberto que permite visualizar, editar e analisar dados geográficos. É uma ferramenta essencial para o planejamento e gestão ambiental municipal.</p>
+                </div>
+
+                <div class="modal-section">
+                    <h3><i class="fas fa-video"></i> Tutoriais em Vídeo</h3>
+                    <div class="video-gallery">
+                        <div class="video-list">
+                            <div class="video-item active" data-video="Criando um novo projeto">
+                                <i class="fas fa-play-circle"></i>
+                                <span>Criando um novo projeto</span>
+                            </div>
+                            <div class="video-item" data-video="Conexão WFS">
+                                <i class="fas fa-play-circle"></i>
+                                <span>Conexão WFS</span>
+                            </div>
+                            <div class="video-item" data-video="Conexão WMS">
+                                <i class="fas fa-play-circle"></i>
+                                <span>Conexão WMS</span>
+                            </div>
+                            <div class="video-item" data-video="Criando um novo polígono">
+                                <i class="fas fa-play-circle"></i>
+                                <span>Criando um novo polígono</span>
+                            </div>
+                            <div class="video-item" data-video="Alterando estilo das camadas">
+                                <i class="fas fa-play-circle"></i>
+                                <span>Alterando estilo das camadas</span>
+                            </div>
+                            <div class="video-item" data-video="Instalando complementos">
+                                <i class="fas fa-play-circle"></i>
+                                <span>Instalando complementos</span>
+                            </div>
+                            <div class="video-item" data-video="Adicionando complementos">
+                                <i class="fas fa-play-circle"></i>
+                                <span>Adicionando complementos</span>
+                            </div>
+                            <div class="video-item" data-video="Adicionando coordenadas">
+                                <i class="fas fa-play-circle"></i>
+                                <span>Adicionando coordenadas</span>
+                            </div>
+                            <div class="video-item" data-video="Adicionando camadas WFS">
+                                <i class="fas fa-play-circle"></i>
+                                <span>Adicionando camadas WFS</span>
+                            </div>
+                            <div class="video-item" data-video="Adicionando camadas WMS">
+                                <i class="fas fa-play-circle"></i>
+                                <span>Adicionando camadas WMS</span>
+                            </div>
+                            <div class="video-item" data-video="Colar as feições de um shapefile em outro">
+                                <i class="fas fa-play-circle"></i>
+                                <span>Colar as feições de um shapefile em outro</span>
+                            </div>
+                        </div>
+
+                        <div class="video-player">
+                            <video id="tutorialVideo" width="100%" height="400" controls>
+                                <source src="assets/videos/Criando um novo projeto.mp4" type="video/mp4">
+                                Seu navegador não suporta a tag de vídeo.
+                            </video>
+                            <div class="video-title">
+                                <h4 id="currentVideoTitle">Criando um novo projeto</h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Capacitações -->
+    <div id="modal-aulas" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-video"></i> Capacitações para Gestores Municipais</h2>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-section">
+                    <h3><i class="fas fa-list-ol"></i> Cursos Disponíveis</h3>
+                    <p>Explore nossa biblioteca de capacitações organizadas por temas:</p>
+
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h4>Módulo Básico de Gestão Ambiental</h4>
+                            <p>Introdução aos conceitos fundamentais de gestão ambiental municipal.</p>
+                            <div class="video-placeholder">
+                                <i class="fas fa-play-circle"></i>
+                                <span>Aula 1: Legislação Ambiental Municipal</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h4>Módulo de Licenciamento Ambiental</h4>
+                            <p>Procedimentos para análise e emissão de licenças ambientais municipais.</p>
+                            <div class="video-placeholder">
+                                <i class="fas fa-play-circle"></i>
+                                <span>Aula 4: Licença Prévia e de Instalação</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h4>Módulo de Geoprocessamento</h4>
+                            <p>Uso de ferramentas de geoprocessamento para gestão territorial ambiental.</p>
+                            <div class="video-placeholder">
+                                <i class="fas fa-play-circle"></i>
+                                <span>Aula 7: Análise Espacial de Conflitos Ambientais</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Dúvidas Frequentes -->
+    <div id="modal-faq" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-question-circle"></i> Dúvidas Frequentes - Gestão Municipal</h2>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-section">
+                    <h3><i class="fas fa-tree"></i> Perguntas sobre SIGA Ambiental</h3>
+                    <div class="faq-list">
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <h4>Como obtenho o formulário de permissão de acesso ao SIGA/GO?</h4>
+                                <span>+</span>
+                            </div>
+                            <div class="faq-answer">
+                                <p>Solicite a Gerência de Apoio aos Municípios e Credenciamento para o Licenciamento Ambiental – GEAMU.<br>
+                                    <strong>Telefone:</strong> (62) 999447392 | (62) 3201-5234<br>
+                                    <strong>Email:</strong> descentralizacao.meioambiente@goias.gov.br</p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <h4>Como saber se estou com acesso ao SIGA/GO?</h4>
+                                <span>+</span>
+                            </div>
+                            <div class="faq-answer">
+                                <p>Após o preenchimento do formulário seu acesso ao SIGA será liberado. Caso não tenha acesso, solicite apoio a Gerência de Geoprocessamento e Sensoriamento Remoto – GEGEO.<br>
+                                <strong>Telefone:</strong> (62) 3201-5233 | (62) 99102-4567<br>
+                                <strong>Email:</strong> gegeo.meioambiente@goias.gov.br</p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <h4>Como subir os shapefile no SIGA/GO?</h4>
+                                <span>+</span>
+                            </div>
+                            <div class="faq-answer">
+                                <p>Na aba capacitações estão as aulas referentes a manipulação de shapefiles na plataforma QGIS.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-section">
+                    <h3><i class="fas fa-map"></i> Perguntas sobre Geoprocessamento</h3>
+                    <div class="faq-list">
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <h4>Onde posso obter os dados geoespaciais do meu município?</h4>
+                                <span>+</span>
+                            </div>
+                            <div class="faq-answer">
+                                <p>A SEMAD disponibiliza dados geoespaciais através do SIGA (https://siga.meioambiente.go.gov.br/#/). Lá você encontrará limites municipais, hidrografia, unidades de conservação, entre outros dados relevantes para gestão ambiental.</p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <h4>Preciso de um técnico especializado para usar o QGIS?</h4>
+                                <span>+</span>
+                            </div>
+                            <div class="faq-answer">
+                                <p>Para uso básico, nossos tutoriais e capacitações são suficientes.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    Programa de Apoio à <span>Gestão Municipal Ambiental</span>
+                </div>
+                <div class="semad-info">
+                    <strong>Secretaria de Estado de Meio Ambiente e Desenvolvimento Sustentável - SEMAD</strong><br>
+                    Endereço: Av. José Leandro da Cruz, 1578 - Parque Amazônia, Goiânia - GO, 74843-010<br>
+                    Telefone: (62) 3201-5200 | E-mail:
+                    <a href="mailto:semad@semad.go.gov.br">semad@semad.go.gov.br</a><br>
+                    Autores: Raissa Daher Alves e Thais Teodoro Dionet
+                </div>
+                <div class="copyright">
+                    &copy; 2025 Governo do Estado de Goiás. Todos os direitos reservados.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Sistema de busca
+        document.addEventListener('DOMContentLoaded', function() {
+            const searchInput = document.getElementById('searchInput');
+            const searchButton = document.getElementById('searchButton');
+            const searchResults = document.getElementById('searchResults');
+            const resultsList = document.getElementById('resultsList');
+            const closeResults = document.querySelector('.close-results');
+
+            // Base de dados de busca
+            const searchDatabase = [
+                {
+                    title: "Como obtenho acesso ao SIGA/GO?",
+                    description: "Solicite o formulário de permissão através da Gerência de Apoio aos Municípios (GEAMU).",
+                    category: "SIGA Ambiental",
+                    modal: "modal-faq",
+                    keywords: ["siga", "acesso", "formulário", "permissão", "geo", "sigago"]
+                },
+                {
+                    title: "Tutoriais de QGIS para iniciantes",
+                    description: "Aprenda conceitos básicos e primeiros passos no QGIS para gestão ambiental.",
+                    category: "QGIS",
+                    modal: "modal-qgis",
+                    keywords: ["qgis", "tutorial", "iniciante", "básico", "vídeo", "geoprocessamento"]
+                },
+                {
+                    title: "Capacitações em gestão ambiental",
+                    description: "Vídeos e materiais para capacitação em gestão ambiental municipal.",
+                    category: "Capacitações",
+                    modal: "modal-aulas",
+                    keywords: ["capacitação", "curso", "treinamento", "vídeo", "aula", "gestão ambiental"]
+                },
+                {
+                    title: "Como subir shapefiles no SIGA",
+                    description: "Aprenda a manipular e subir shapefiles através da plataforma QGIS.",
+                    category: "SIGA Ambiental",
+                    modal: "modal-faq",
+                    keywords: ["shapefile", "upload", "subir", "siga", "qgis", "dados"]
+                },
+                {
+                    title: "Manuais de download do QGIS",
+                    description: "Guia completo para download e instalação do software QGIS.",
+                    category: "Materiais",
+                    modal: "modal-materiais",
+                    keywords: ["manual", "download", "instalação", "qgis", "software", "guia"]
+                },
+                {
+                    title: "Contato da SEMAD",
+                    description: "Telefones, e-mails e endereço da Secretaria de Meio Ambiente.",
+                    category: "Contato",
+                    modal: "modal-contato",
+                    keywords: ["contato", "telefone", "email", "semad", "endereço", "suporte"]
+                },
+                {
+                    title: "Resolução CEMAm nº 259/2024",
+                    description: "Contexto legal sobre competência municipal em licenciamento ambiental.",
+                    category: "Sobre o Programa",
+                    modal: "modal-sobre",
+                    keywords: ["resolução", "cemam", "259", "legal", "licenciamento", "municipal"]
+                },
+                {
+                    title: "Conexão WFS no QGIS",
+                    description: "Aprenda a configurar conexões WFS do SIGA Ambiental no QGIS.",
+                    category: "QGIS",
+                    modal: "modal-qgis",
+                    keywords: ["wfs", "conexão", "qgis", "siga", "configuração", "dados"]
+                },
+                {
+                    title: "Manual de cadastro no SIGA",
+                    description: "Guia completo para criação de conta e primeiro acesso ao sistema.",
+                    category: "Materiais",
+                    modal: "modal-materiais",
+                    keywords: ["cadastro", "login", "manual", "siga", "conta", "acesso"]
+                },
+                {
+                    title: "Horário de atendimento",
+                    description: "Funcionamento da SEMAD de segunda a sexta, das 8h às 18h.",
+                    category: "Contato",
+                    modal: "modal-contato",
+                    keywords: ["horário", "atendimento", "funcionamento", "semad", "contato"]
+                }
+            ];
+
+            // Função para realizar busca
+            function performSearch(query) {
+                if (!query.trim()) {
+                    showNoResults("Digite um termo para buscar");
+                    return;
+                }
+
+                const searchTerms = query.toLowerCase().split(' ');
+                const filteredResults = searchDatabase.filter(item => {
+                    const searchableText = (
+                        item.title.toLowerCase() + ' ' +
+                        item.description.toLowerCase() + ' ' +
+                        item.category.toLowerCase() + ' ' +
+                        item.keywords.join(' ')
+                    );
+
+                    return searchTerms.some(term =>
+                        searchableText.includes(term)
+                    );
+                });
+
+                if (filteredResults.length > 0) {
+                    displayResults(filteredResults);
+                } else {
+                    showNoResults(`Nenhum resultado encontrado para "${query}"`);
+                }
+            }
+
+            // Função para exibir resultados
+            function displayResults(results) {
+                resultsList.innerHTML = '';
+
+                results.forEach(result => {
+                    const resultItem = document.createElement('div');
+                    resultItem.className = 'result-item';
+                    resultItem.innerHTML = `
+                        <h4>${result.title}</h4>
+                        <p>${result.description}</p>
+                        <div class="result-category">${result.category}</div>
+                    `;
+
+                    resultItem.addEventListener('click', () => {
+                        const modal = document.getElementById(result.modal);
+                        if (modal) {
+                            searchResults.classList.remove('active');
+                            modal.style.display = 'block';
+                            document.body.style.overflow = 'hidden';
+                        }
+                    });
+
+                    resultsList.appendChild(resultItem);
+                });
+
+                searchResults.classList.add('active');
+            }
+
+            // Função para exibir mensagem de nenhum resultado
+            function showNoResults(message) {
+                resultsList.innerHTML = `
+                    <div class="no-results">
+                        <i class="fas fa-search"></i>
+                        <p>${message}</p>
+                    </div>
+                `;
+                searchResults.classList.add('active');
+            }
+
+            // Eventos de busca
+            searchButton.addEventListener('click', () => {
+                performSearch(searchInput.value);
+            });
+
+            searchInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    performSearch(searchInput.value);
+                }
+            });
+
+            // Fechar resultados
+            closeResults.addEventListener('click', () => {
+                searchResults.classList.remove('active');
+                searchInput.value = '';
+            });
+
+            // Fechar resultados ao clicar fora
+            document.addEventListener('click', (e) => {
+                if (!searchResults.contains(e.target) &&
+                    !searchInput.contains(e.target) &&
+                    !searchButton.contains(e.target)) {
+                    searchResults.classList.remove('active');
+                }
+            });
+
+            // Sistema de modais (mantido do código anterior)
+            const modalBtns = document.querySelectorAll('.abrir-modal');
+            const modals = document.querySelectorAll('.modal');
+            const closeBtns = document.querySelectorAll('.close-btn');
+
+            modalBtns.forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const modalId = this.getAttribute('data-modal');
+                    const modal = document.getElementById(modalId);
+                    if (modal) {
+                        modal.style.display = 'block';
+                        document.body.style.overflow = 'hidden';
+                    }
+                });
+            });
+
+            closeBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const modal = this.closest('.modal');
+                    modal.style.display = 'none';
+                    document.body.style.overflow = 'auto';
+                });
+            });
+
+            modals.forEach(modal => {
+                modal.addEventListener('click', function(e) {
+                    if (e.target === this) {
+                        this.style.display = 'none';
+                        document.body.style.overflow = 'auto';
+                    }
+                });
+            });
+
+            // Sistema de vídeos
+            const videoItems = document.querySelectorAll('.video-item[data-video]');
+            const videoPlayer = document.getElementById('tutorialVideo');
+
+            if (videoItems.length > 0 && videoPlayer) {
+                const videoSource = videoPlayer.querySelector('source');
+                const videoTitle = document.getElementById('currentVideoTitle');
+
+                videoItems.forEach(item => {
+                    item.addEventListener('click', function() {
+                        if (this.classList.contains('active')) return;
+
+                        videoItems.forEach(v => v.classList.remove('active'));
+                        this.classList.add('active');
+
+                        const videoName = this.getAttribute('data-video');
+                        if (videoName && videoSource && videoTitle) {
+                            videoTitle.textContent = videoName;
+                            videoSource.src = `assets/videos/${videoName}.mp4`;
+                            videoPlayer.load();
+                            videoPlayer.play().catch(() => {
+                                console.log('Reprodução automática não permitida');
+                            });
+                        }
+                    });
+                });
+            }
+
+            // Sistema de FAQ
+            const faqQuestions = document.querySelectorAll('.faq-question');
+
+            faqQuestions.forEach(question => {
+                question.addEventListener('click', function() {
+                    const answer = this.nextElementSibling;
+                    const icon = this.querySelector('span');
+                    const isActive = answer.classList.contains('active');
+
+                    document.querySelectorAll('.faq-answer').forEach(ans => {
+                        ans.classList.remove('active');
+                    });
+                    document.querySelectorAll('.faq-question span').forEach(span => {
+                        span.textContent = '+';
+                    });
+
+                    if (!isActive) {
+                        answer.classList.add('active');
+                        icon.textContent = '−';
+                    }
+                });
+            });
+
+            // Sistema de vídeos placeholder
+            const videoPlaceholders = document.querySelectorAll('.video-placeholder');
+            videoPlaceholders.forEach(placeholder => {
+                placeholder.addEventListener('click', function() {
+                    alert('Funcionalidade de vídeo em desenvolvimento. Em breve estará disponível!');
+                });
+            });
+        });
+    </script>
+</body>
+</html>

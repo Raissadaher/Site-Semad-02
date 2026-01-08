@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Capa - Manual de Conexão WFS</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 0;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            width: 210mm;
+            height: 297mm;
+            font-family: Arial, sans-serif;
+            background-color: #ffffff;
+            position: relative;
+            box-sizing: border-box;
+        }
+
+        .container {
+            width: 100%;
+            height: 100%;
+            padding: 30mm;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40mm;
+        }
+
+        .title {
+            font-size: 36pt;
+            font-weight: bold;
+            line-height: 1.2;
+            margin: 0;
+            color: #1e3a8a;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .subtitle {
+            font-size: 28pt;
+            font-weight: bold;
+            color: #0ea5e9;
+            margin: 10mm 0 0 0;
+            text-transform: uppercase;
+        }
+
+        .government-section {
+            text-align: center;
+            margin-top: auto;
+            padding-top: 20mm;
+            border-top: 3px solid #1e3a8a;
+        }
+
+        .government-title {
+            font-size: 18pt;
+            font-weight: bold;
+            color: #1e3a8a;
+            margin: 0 0 5mm 0;
+        }
+
+        .secretary {
+            font-size: 16pt;
+            color: #333;
+            margin: 3mm 0;
+            line-height: 1.4;
+        }
+
+        .semad {
+            font-size: 20pt;
+            font-weight: bold;
+            color: #059669;
+            margin: 5mm 0;
+            text-transform: uppercase;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 20mm;
+            font-size: 12pt;
+            color: #666;
+        }
+
+        .logo-placeholder {
+            height: 40mm;
+            background: linear-gradient(135deg, #1e3a8a, #0ea5e9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 16pt;
+            font-weight: bold;
+            margin: 0 auto 20mm;
+            width: 80%;
+            border-radius: 5mm;
+        }
+
+        /* Para impressão */
+        @media print {
+            body {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div>
+            <div class="logo-placeholder">
+                [LOGO DO GOVERNO DO ESTADO]
+            </div>
+
+            <div class="header">
+                <h1 class="title">MANUAL DE<br>CONEXÃO WFS</h1>
+                <h2 class="subtitle">Sistema SIGA Ambiental</h2>
+            </div>
+        </div>
+
+        <div class="government-section">
+            <h3 class="government-title">GOVERNO DO ESTADO</h3>
+            <div class="semad">SEMAD</div>
+            <p class="secretary">Secretaria de Estado de<br>Meio Ambiente e Desenvolvimento Sustentável</p>
+        </div>
+
+        <div class="footer">
+            <p>Documento Técnico - Uso Institucional</p>
+            <p>Ano de Publicação: 2024</p>
+        </div>
+    </div>
+</body>
+</html>
